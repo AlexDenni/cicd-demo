@@ -20,21 +20,20 @@ pipeline {
         }
 
         stage('Run Application') {
-            steps {
-                sh '''
-                pkill -f "python3 app.py" || true
-                nohup python3 app.py > app.log 2>&1 &
-                '''
-            }
-        }
-
-        stage('Health Check') {
-            steps {
-                sh '''
-                sleep 5
-                curl http://localhost:5000
-                '''
-            }
-        }
+    steps {
+        sh '''
+        pkill -f "python.*app.py" || true
+        nohup ./venv/bin/python app.py > app.log 2>&1 &
+        sleep 5
+        '''
     }
+}
+     stage('Health Check') {
+    steps {
+        sh '''
+        sleep 5
+        curl http://localhost:5000
+        '''
+    }
+}    }
 }
